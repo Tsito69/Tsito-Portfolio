@@ -1,5 +1,7 @@
 import Nav from "@/components/Nav";
 import Story from "@/components/Story/Story";
+import Skills from "@/components/Skills/Skills";
+import Services from "@/components/Services/Services";
 
 export default function Home() {
   return (
@@ -7,6 +9,8 @@ export default function Home() {
       <Nav />
       <main id="top">
         <Story />
+        <Skills />
+        <Services />
       </main>
     </>
   );
