@@ -1,9 +1,13 @@
+"use client";
 import { SKILLS } from "@/lib/skills";
 import SkillBand from "./SkillBand";
+import { useReveal } from "@/hooks/useReveal";
 
 export default function Skills() {
+  const ref = useReveal(".sec-head > *, .band");
+
   return (
-    <section className="block" id="skills">
+    <section className="block" id="skills" ref={ref}>
       <div className="sec-head">
         <span className="tag tilt">DÉVELOPPEUR WEB</span>
         <h2>

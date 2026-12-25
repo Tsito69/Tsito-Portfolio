@@ -2,17 +2,18 @@
 import { useState } from "react";
 import { SERVICES } from "@/lib/services";
 import AccordionItem from "./AccordionItem";
+import { useReveal } from "@/hooks/useReveal";
 
 export default function Services() {
-  // Index du volet ouvert (null = tout fermé)
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const ref = useReveal(".sec-head > *, .acc-item");
 
   const toggle = (i: number) => {
     setOpenIndex((prev) => (prev === i ? null : i));
   };
 
   return (
-    <section className="block alt" id="services">
+    <section className="block alt" id="services" ref={ref}>
       <div className="sec-head right">
         <span className="tag tilt">DÉVELOPPEUR WEB</span>
         <h2>

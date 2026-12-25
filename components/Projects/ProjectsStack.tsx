@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { PROJECTS, PROJECT_CTA } from "@/lib/projects";
 import { useProjectsProgress } from "@/hooks/useProjectsProgress";
 import ProjectScreen from "./ProjectScreen";
+import { useReveal } from "@/hooks/useReveal";
 
 /**
  * La pile de projets : 6 projets + 1 CTA final, tous sticky
@@ -12,7 +13,9 @@ export default function ProjectsStack() {
   const stackRef = useRef<HTMLElement>(null);
   const total = PROJECTS.length + 1; // +1 pour le CTA final
   const ys = useProjectsProgress(stackRef, total);
-
+  const revealSelector =
+    ".stack-title > *, .pj-tag, .pj-head, .proj h3, .pj-desc, .pj-tags, .cta-row, .pj-r > *";
+  const revealRef = useReveal(revealSelector);
   return (
     <section className="stack" id="projects" ref={stackRef}>
       <div className="pin">
@@ -35,43 +38,23 @@ export default function ProjectsStack() {
           />
         ))}
 
-        {/* CTA final "Nouveau projet" */}
+        {/* CTA final */}
         <article
           className="proj pj pj-cta"
-          style={
-            {
-              "--pj-bg": PROJECT_CTA.bg,
-              "--pj-fg": PROJECT_CTA.fg,
-              "--y": `${(ys[PROJECTS.length] * (PROJECTS.length % 2 === 0 ? -1 : 1) * 100).toFixed(2)}%`,
-            } as React.CSSProperties
-          }
+          style={{
+            "--pj-bg": PROJECT_CTA.bg,
+            "--pj-fg": PROJECT_CTA.fg,
+            "--y": `${(ys[PROJECTS.length] * (PROJECTS.length % 2 === 0 ? -1 : 1) * 100).toFixed(2)}%`,
+          } as React.CSSProperties}
         >
-          <span className="wm" aria-hidden="true">
-            +
-          </span>
+          <span className="wm" aria-hidden="true">+</span>
           <div className="pj-l">
             <span className="tag tilt pj-tag">{PROJECT_CTA.type}</span>
-            <h3>
-              NOUVEAU
-              <br />
-              PROJET
-            </h3>
+            <h3>NOUVEAU<br />PROJET</h3>
             <p className="pj-desc">{PROJECT_CTA.desc}</p>
             <div className="cta-row">
-              <a
-                className="circle-btn magnet"
-                href={PROJECT_CTA.ctaHref}
-                aria-label="Me contacter"
-              >
-                <svg
-                  className="arr"
-                  width="26"
-                  height="14"
-                  viewBox="0 0 26 14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                >
+              <a className="circle-btn magnet" href={PROJECT_CTA.ctaHref} aria-label="Me contacter">
+                <svg className="arr" width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" strokeWidth="1.4">
                   <path d="M0 7h24M18 1l6 6-6 6" />
                 </svg>
               </a>
@@ -82,9 +65,7 @@ export default function ProjectsStack() {
           </div>
           <div className="pj-r">
             <figure className="pj-card">
-              <div className="pj-empty" aria-hidden="true">
-                +
-              </div>
+              <div className="pj-empty" aria-hidden="true">+</div>
               <figcaption>
                 <strong>Votre projet</strong>
                 <span>à venir</span>
