@@ -15,7 +15,8 @@ export const SITE = {
     youtube: "#",
   },
   cvUrl: "#",
-  quote: "Je transforme vos idées|en sites web rapides et soignés.",
+  quote:
+    " Étudiant en L3 et développeur full stack, je transforme des idées en applications web complètes et fiables avec [Ta Stack, ex: Next.js, TypeScript et Supabase]. Du design de l'interface jusqu'au déploiement, j'aime construire des produits rapides, utiles et bien architecturés.",
 } as const;
 
 export type Site = typeof SITE;

@@ -11,7 +11,6 @@ export default function Stage() {
   const v = useStoryProgress(ref);
   const quoteLines = SITE.quote.split("|");
 
-  // Nombre de lettres révélées de la citation
   const totalChars = quoteLines.join("").length;
   const c = Math.max(0, Math.min(1, (v.P - 0.4) / (0.62 - 0.4)));
   const charsToShow = Math.round(c * totalChars);
@@ -79,6 +78,7 @@ export default function Stage() {
             <Magnetic
               as="a"
               className="circle-btn"
+              href="#projects"
               aria-label="Voir mes projets"
               strength={0.16}
               cap={6}
@@ -95,7 +95,13 @@ export default function Stage() {
                 <path d="M0 7h24M18 1l6 6-6 6" />
               </svg>
             </Magnetic>
-            <Magnetic as="a" className="pill-btn" strength={0.16} cap={6}>
+            <Magnetic
+              as="a"
+              className="pill-btn"
+              href="#projects"
+              strength={0.16}
+              cap={6}
+            >
               Voir mes projets
             </Magnetic>
           </div>
@@ -139,20 +145,17 @@ export default function Stage() {
           <div
             className="reveal"
             id="reveal"
-            {...(revealInert
-              ? ({
-                  inert: "",
-                } as unknown as React.HTMLAttributes<HTMLDivElement>)
-              : {})}
+            inert={revealInert || undefined}
             style={{ opacity: v.io }}
           >
-            <Badge available={SITE.available} className="" />
+            <Badge available={SITE.available} />
             <div className="r-foot">
-              <p className="find">RETROUVEZ-MOI</p>
+              <p className="find">SUIVEZ-MOI</p>
               <ul className="socials">
                 <li>
                   <Magnetic
                     as="a"
+                    href={SITE.socials.facebook}
                     aria-label="Facebook"
                     strength={0.16}
                     cap={6}
@@ -169,6 +172,7 @@ export default function Stage() {
                 <li>
                   <Magnetic
                     as="a"
+                    href={SITE.socials.whatsapp}
                     aria-label="WhatsApp"
                     strength={0.16}
                     cap={6}
@@ -185,6 +189,7 @@ export default function Stage() {
                 <li>
                   <Magnetic
                     as="a"
+                    href={SITE.socials.instagram}
                     aria-label="Instagram"
                     strength={0.16}
                     cap={6}
@@ -214,7 +219,13 @@ export default function Stage() {
                   </Magnetic>
                 </li>
                 <li>
-                  <Magnetic as="a" aria-label="YouTube" strength={0.16} cap={6}>
+                  <Magnetic
+                    as="a"
+                    href={SITE.socials.youtube}
+                    aria-label="YouTube"
+                    strength={0.16}
+                    cap={6}
+                  >
                     <svg viewBox="0 0 24 24">
                       <rect y="3" width="24" height="18" rx="5" fill="#000" />
                       <path fill="#ff0000" d="M10 8.7v6.6l5.5-3.3z" />
@@ -225,6 +236,7 @@ export default function Stage() {
               <Magnetic
                 as="a"
                 className="pill-btn pill-dark"
+                href={SITE.cvUrl}
                 strength={0.16}
                 cap={6}
               >
@@ -267,7 +279,7 @@ export default function Stage() {
                 })}
               </p>
               <Image
-                src="/profile.png"
+                src="/image.png"
                 alt="Portrait de Tsitoniaina Rianala"
                 fill
                 priority

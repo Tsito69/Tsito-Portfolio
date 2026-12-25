@@ -318,4 +318,30 @@ a.contact-card:hover .cc-label{opacity:.85}
  .pj-card figcaption span{display:none}
  .pj-card figcaption{min-height:30px}
  .pj-desc{font-size:13px}
+}@media (max-width:960px){
+ .pj-card figcaption{padding:10px 0 12px;min-height:68px}
+ .pj-card strong{font-size:15px}
+ .pj-card figcaption span{font-size:12px}
+ .pj-thumbs{gap:8px;margin-top:14px}
+ .pj-thumbs button{max-width:none}
+ .pj-thumbs img{height:clamp(28px,5vh,44px)}
+ .pj-logo{width:52px}
+ .pj-type{font-size:16px}
+ .pj .tag{margin-bottom:10px}
+ .proj.pj h3,.pj-cta h3{font-size:clamp(34px,10vw,56px);margin:14px 0 10px}
+ .pj-tags{margin:14px 0}
+ .pj-tags li{padding:3px 12px;font-size:13px}
+ .pj-desc{font-size:14px;line-height:1.45}
+ .pj .cta-row{margin-top:16px}
+ .pj .pill-btn{padding:0 20px;font-size:15px}
+}
+@media (max-width:960px) and (max-height:780px){
+ .pj-tag{display:none}
+ .proj.pj{gap:14px;padding-top:80px}
+ .pj-stage,.pj-empty{height:clamp(96px,17vh,170px)}
+}
+@media (max-width:960px) and (max-height:680px){
+ .pj-card figcaption span{display:none}
+ .pj-card figcaption{min-height:30px}
+ .pj-desc{font-size:13px}
 }

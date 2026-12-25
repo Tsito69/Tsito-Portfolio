@@ -27,6 +27,7 @@ export default function ContactSection() {
             <Magnetic
               as="a"
               className="contact-card"
+              href={SITE.phoneHref}
               strength={0.08}
               cap={4}
             >
@@ -53,6 +54,7 @@ export default function ContactSection() {
             <Magnetic
               as="a"
               className="contact-card"
+              href={`mailto:${SITE.email}`}
               strength={0.08}
               cap={4}
             >
@@ -103,18 +105,24 @@ export default function ContactSection() {
           <Magnetic
             as="a"
             className="btn-red"
+            href={`mailto:${SITE.email}`}
             strength={0.24}
             cap={12}
           >
             ÉCRIVEZ-MOI
           </Magnetic>
-          <Badge available={SITE.available} className="badge--contact" />
+          <Badge
+            available={SITE.available}
+            className="badge--contact"
+            label="Disponible pour un projet"
+          />
         </div>
 
         <ul className="contact-socials" aria-label="Réseaux sociaux">
           <li>
             <Magnetic
               as="a"
+              href={SITE.socials.facebook}
               aria-label="Facebook"
               strength={0.16}
               cap={6}
@@ -131,6 +139,7 @@ export default function ContactSection() {
           <li>
             <Magnetic
               as="a"
+              href={SITE.socials.whatsapp}
               aria-label="WhatsApp"
               strength={0.16}
               cap={6}
@@ -147,6 +156,7 @@ export default function ContactSection() {
           <li>
             <Magnetic
               as="a"
+              href={SITE.socials.instagram}
               aria-label="Instagram"
               strength={0.16}
               cap={6}
@@ -178,6 +188,7 @@ export default function ContactSection() {
           <li>
             <Magnetic
               as="a"
+              href={SITE.socials.youtube}
               aria-label="YouTube"
               strength={0.16}
               cap={6}

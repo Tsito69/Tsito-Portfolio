@@ -1,11 +1,5 @@
 "use client";
-import {
-  useEffect,
-  useRef,
-  type ElementType,
-  type HTMLAttributes,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type MagneticProps = {
@@ -17,7 +11,7 @@ type MagneticProps = {
   /** Déplacement max en pixels */
   cap?: number;
   className?: string;
-} & Omit<HTMLAttributes<HTMLElement>, "children">;
+} & Record<string, unknown>;
 
 /**
  * Bouton "magnétique" : quand la souris s'approche, l'élément
