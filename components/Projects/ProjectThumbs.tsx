@@ -30,7 +30,7 @@ export default function ProjectThumbs({
   const [textKey, setTextKey] = useState(initialIndex);
   const [busy, setBusy] = useState(false);
   const liveRef = useRef(true);
-  const lastTimeRef = useRef(Date.now());
+  const lastTimeRef = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const current = thumbs[index];
@@ -73,7 +73,11 @@ export default function ProjectThumbs({
     }, 600);
     return () => clearInterval(id);
   }, [autoDelay, busy, thumbs.length]);
-
+  
+  
+  useEffect(() => {
+    lastTimeRef.current = Date.now();
+  }, []);
   const goTo = (i: number) => {
     if (busy || i === index) return;
     lastTimeRef.current = Date.now();
