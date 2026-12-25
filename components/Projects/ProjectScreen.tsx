@@ -1,32 +1,58 @@
 "use client";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Magnetic from "@/components/ui/Magnetic";
 import ProjectThumbs from "./ProjectThumbs";
 import type { Project } from "@/lib/projects";
-import { PROJECT_CTA } from "@/lib/projects";
 
 type ProjectScreenProps = {
   project: Project;
-  /** Numéro affiché dans le tag "PROJET 01" etc. */
   number: string;
-  /** Valeur --y calculée par useProjectsProgress (0 → 1) */
   y: number;
-  /** Direction (-1 ou 1) selon la parité de l'index */
   dir: -1 | 1;
 };
 
-/**
- * Un écran projet dans la pile. Reproduit exactement le rendu de
- * l'ancien HTML : fond coloré, watermark, logo, titre, tags, desc,
- * CTA, diaporama à droite.
- */
 export default function ProjectScreen({
   project,
   number,
   y,
   dir,
 }: ProjectScreenProps) {
+  const pjRef = useRef<HTMLElement>(null);
+
+  // Reveal local : chaque projet observe ses propres enfants quand il est visible
+  useEffect(() => {
+    const el = pjRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    const targets = Array.from(
+      el.querySelectorAll<HTMLElement>(
+        ".pj-tag, .pj-head, h3, .pj-desc, .pj-tags, .cta-row, .pj-r > *",
+      ),
+    );
+
+    targets.forEach((t, i) => {
+      t.style.setProperty("--rd", `${i * 0.12}s`);
+      t.classList.add("rv");
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            targets.forEach((t) => t.classList.add("in"));
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+
+    return () => io.disconnect();
+  }, []);
+
   const style = {
     "--pj-bg": project.bg,
     "--pj-fg": project.fg,
@@ -34,7 +60,7 @@ export default function ProjectScreen({
   } as CSSProperties;
 
   return (
-    <article className="proj pj" style={style}>
+    <article ref={pjRef} className="proj pj" style={style}>
       <span className="wm" aria-hidden="true">
         {project.title}
       </span>
@@ -62,6 +88,8 @@ export default function ProjectScreen({
             <Magnetic
               as="a"
               className="circle-btn"
+              href={project.url}
+              target="_blank"
               rel="noopener"
               aria-label={`Voir le projet ${project.title}`}
               strength={0.16}
@@ -82,6 +110,8 @@ export default function ProjectScreen({
             <Magnetic
               as="a"
               className="pill-btn"
+              href={project.url}
+              target="_blank"
               rel="noopener"
               strength={0.16}
               cap={6}
